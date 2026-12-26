@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brain-LLMs: where language models predict the brain</title>
+<meta name="description" content="Interactive 3D maps of how well language-model layers predict fMRI activity during story listening.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23f4513a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<div id="stage" role="img" aria-label="3D brain coloured by encoding score"></div>
+<div id="tip" hidden></div>
+
+<header>
+  <h1>Where language models predict the brain</h1>
+  <p>Colour shows how well one layer's embeddings predict fMRI activity in each region while a person listens to stories.</p>
+</header>
+
+<section id="controls" aria-label="Map controls">
+  <label>Model <select id="model"></select></label>
+  <div class="field"><span>Layer</span><div id="layers" class="seg"></div></div>
+  <div class="field"><span>Show</span><div id="mode" class="seg">
+    <button data-v="cortex">Cortex</button><button data-v="deep">Region blocks</button></div></div>
+  <div class="field"><span>View</span><div id="views" class="seg">
+    <button data-v="left">Left</button><button data-v="right">Right</button><button data-v="top">Top</button><button data-v="front">Front</button></div></div>
+</section>
+
+<aside aria-label="Top regions">
+  <h2 id="ranking-title">Top regions</h2>
+  <table><thead><tr><th>Region</th><th>r</th></tr></thead><tbody id="ranking"></tbody></table>
+  <p id="mean"></p>
+</aside>
+
+<footer>
+  <div id="legend"><span>−0.2</span><i></i><span>+0.2</span><b>correlation, predicted vs. measured</b></div>
+  <p>One participant, 189 JHU regions. Drag to rotate, scroll to zoom, hover for a region. <a href="https://github.com/Nandish02/Brain-LLMs">Method and limits</a></p>
+</footer>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>

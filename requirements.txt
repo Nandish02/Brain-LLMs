@@ -1,0 +1,9 @@
+matplotlib
+nibabel
+nilearn
+numpy
+openpyxl
+pandas
+pytest
+scikit-image
+scipy
